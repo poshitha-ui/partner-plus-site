@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroSection from '../components/HeroSection.astro';
+import IntroStrip from '../components/IntroStrip.astro';
+import AboutSection from '../components/AboutSection.astro';
+import EcosystemSection from '../components/EcosystemSection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import InsightsSection from '../components/InsightsSection.astro';
+import WhitepaperSection from '../components/WhitepaperSection.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import ChecklistSection from '../components/ChecklistSection.astro';
+import TransformSection from '../components/TransformSection.astro';
+import ResourcesSection from '../components/ResourcesSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<SiteLayout>
+  <SiteHeader />
+  <main id="home">
+    <HeroSection />
+    <IntroStrip />
+    <AboutSection />
+    <EcosystemSection />
+    <ServicesSection />
+    <InsightsSection />
+    <WhitepaperSection />
+    <CaseStudies />
+    <ChecklistSection />
+    <TransformSection />
+    <ResourcesSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+</SiteLayout>

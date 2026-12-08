@@ -1,0 +1,20 @@
+---
+import { solutionArticles } from '../data/site.js';
+---
+
+<section class="insights-section section-pad">
+  <div class="section-topline"><span class="eyebrow">Our Solutions</span><span class="section-count"> IDEAS &amp; INSIGHTS</span></div>
+  <div class="insights-heading"><h2>Providing Multiple Avenues<br />to Assist with <span>your PRM</span></h2><p>Explore the Range of Solutions Partner+ can offer</p></div>
+  <div class="insight-grid">
+    {solutionArticles.map((item, i) => (
+      <article class={`insight-card insight-card-${i + 1} ${item.image ? 'insight-card--image' : ''}`} data-reveal>
+        {item.image && <img class="insight-card-image" src={item.image} alt={item.imageAlt} loading="lazy" />}
+        <div class="insight-content">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <a href={item.href} class="insight-read">Read more <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

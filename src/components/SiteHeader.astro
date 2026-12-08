@@ -1,0 +1,129 @@
+---
+const caseStudies = [
+  ['Stanley Black & Decker', 'Find out how Stanley Black & Decker scaled their marketing...', '/black-decker/'],
+  ['Siemens', 'Siemens streamlined global partner communications using News on Demand tool....', '/siemens/'],
+  ['Vertiv', 'Learn how Vertiv drove $800M worth of partner deal registrations...', '/vertiv/'],
+  ['Xerox', 'Find out how Google Ads for the Channel is the...', '/xerox/'],
+];
+const resources = [
+  ['The Winning Formula for Partner Growth', 'At Partner+, we’ve built and managed lots of partner programs,...'],
+  ['What is Partner Relationship Management?', 'In an era where the business landscape is increasingly shaped...'],
+  ['How AI is Transforming PRM Training', 'Artificial Intelligence (AI) is revolutionising industries, and Partner Relationship Management...'],
+  ['The Benefits of Outsourcing PRM Strategy and Execution', 'In an increasingly competitive market, businesses that rely on their...'],
+];
+const newsroom = [
+  ['CRM or PRM? Good News: You Don’t Have to Choose One or the Other', 'If you’re running a channel, there’s a good chance your...', 'crm-or-prm-good-news-you-dont-have-to-choose-one-or-the-other'],
+  ['Nike Just Lost $200 Billion. Turns Out, Partners Matter.', 'The DTC pivot made sense on paper, but the asset...', 'nike-just-lost-200-billion-turns-out-partners-matter'],
+  ['Rethinking the Partner Ecosystem: From Fragmentation to Real Business Value', 'In B2B, a lot of businesses have invested heavily in...', 'rethinking-the-partner-ecosystem'],
+  ['The Best Channel Incentive Programs Reward More Than Just Spend', 'Most channel incentive programs reward one thing: how much a...', 'the-best-channel-incentive-programs-reward-more-than-just-spend'],
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="Partner+ home">
+    <span class="brand-mark"><span class="brand-letter">P</span><span class="brand-plus">+</span></span><span class="brand-name">partner<span>+</span></span>
+  </a>
+  <button class="menu-toggle" data-mobile-toggle aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-navigation">
+    <span></span><span></span>
+  </button>
+  <nav id="main-navigation" aria-label="Main navigation" data-mobile-nav>
+    <a class="nav-link" href="#home">Home</a>
+    <button class="nav-link" data-menu-toggle="services" aria-expanded="false" aria-controls="mega-menu">Services <span class="chevron">⌄</span></button>
+    <button class="nav-link" data-menu-toggle="cases" aria-expanded="false" aria-controls="mega-menu">Case Studies <span class="chevron">⌄</span></button>
+    <button class="nav-link" data-menu-toggle="resources" aria-expanded="false" aria-controls="mega-menu">Resources <span class="chevron">⌄</span></button>
+    <button class="nav-link" data-menu-toggle="newsroom" aria-expanded="false" aria-controls="mega-menu">Newsroom <span class="chevron">⌄</span></button>
+    <a class="nav-link" href="#solutions">Solutions</a>
+    <a class="nav-cta" href="#contact">Contact <span>↗</span></a>
+  </nav>
+
+  <div class="mega-backdrop" data-mega-backdrop hidden></div>
+  <section class="mega-menu" id="mega-menu" aria-label="Explore Partner+" data-mega-menu hidden>
+    <div class="mega-head">
+      <div><p class="eyebrow">Explore Partner+</p><h2 data-mega-title>Our Services</h2></div>
+      <button class="close-menu" data-mega-close aria-label="Close menu">×</button>
+    </div>
+
+    <div class="mega-grid services-menu" data-menu-panel="services" hidden>
+      <a href="#services"><span class="mega-icon">↗</span><div><h3>Consulting Services</h3><p>Strategic advice and best practice PRM solutions.</p></div><span class="arrow">↗</span></a>
+      <a href="#services"><span class="mega-icon">◉</span><div><h3>Hands-on Management</h3><p>Day-to-day management and optimization of PRM systems.</p></div><span class="arrow">↗</span></a>
+      <a href="#services"><span class="mega-icon">✳</span><div><h3>Customised Solutions</h3><p>Tailored services to fit specific business needs.</p></div><span class="arrow">↗</span></a>
+      <a class="mega-feature" href="#solutions"><span>Partner management, end to end.</span><b>Explore our solutions →</b></a>
+    </div>
+
+    <div class="mega-grid case-menu" data-menu-panel="cases" hidden>
+      {caseStudies.map(([name, description, href], i) => <a class="mega-card" href={href}><span class="menu-number">0{i + 1}</span><div><h3>{name}</h3><p>{description}</p><span class="text-link">Read More ↗</span></div></a>)}
+    </div>
+
+    <div class="mega-grid case-menu" data-menu-panel="resources" hidden>
+      {resources.map(([title, description]) => <a class="mega-card resource-menu-card" href="#resources"><span class="menu-number">✳</span><div><h3>{title}</h3><p>{description}</p><span class="text-link">Read More ↗</span></div></a>)}
+    </div>
+
+    <div class="mega-grid case-menu" data-menu-panel="newsroom" hidden>
+      {newsroom.map(([title, description, slug], i) => <a class="mega-card resource-menu-card" href={`/${slug}/`}><span class="menu-number">0{i + 1}</span><div><h3>{title}</h3><p>{description}</p><span class="text-link">Read More ↗</span></div></a>)}
+    </div>
+
+    <div class="mega-footer"><span>Ready to find out more?</span><a href="#contact">Get in touch <b>↗</b></a></div>
+  </section>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header');
+
+  if (header) {
+    const nav = header.querySelector('[data-mobile-nav]');
+    const mobileToggle = header.querySelector('[data-mobile-toggle]');
+    const megaMenu = header.querySelector('[data-mega-menu]');
+    const backdrop = header.querySelector('[data-mega-backdrop]');
+    const title = header.querySelector('[data-mega-title]');
+    const menuButtons = [...header.querySelectorAll('[data-menu-toggle]')];
+    const panels = [...header.querySelectorAll('[data-menu-panel]')];
+    const titles = { services: 'Our Services', cases: 'Case Studies', resources: 'Our Resources', newsroom: 'Newsroom' };
+    let activeMenu = '';
+
+    const closeMegaMenu = () => {
+      activeMenu = '';
+      megaMenu.hidden = true;
+      backdrop.hidden = true;
+      panels.forEach((panel) => { panel.hidden = true; });
+      menuButtons.forEach((button) => {
+        button.classList.remove('active');
+        button.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    const openMegaMenu = (name) => {
+      activeMenu = name;
+      title.textContent = titles[name];
+      megaMenu.hidden = false;
+      backdrop.hidden = false;
+      panels.forEach((panel) => { panel.hidden = panel.dataset.menuPanel !== name; });
+      menuButtons.forEach((button) => {
+        const isActive = button.dataset.menuToggle === name;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-expanded', String(isActive));
+      });
+    };
+
+    menuButtons.forEach((button) => button.addEventListener('click', () => {
+      const name = button.dataset.menuToggle;
+      activeMenu === name ? closeMegaMenu() : openMegaMenu(name);
+    }));
+
+    backdrop.addEventListener('click', closeMegaMenu);
+    header.querySelector('[data-mega-close]').addEventListener('click', closeMegaMenu);
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    header.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      closeMegaMenu();
+    }));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMegaMenu();
+    });
+  }
+</script>

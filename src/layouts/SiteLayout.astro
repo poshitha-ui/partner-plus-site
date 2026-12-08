@@ -1,0 +1,39 @@
+---
+import ScrollEffects from '../components/ScrollEffects.astro';
+import '../styles/global.css';
+
+const {
+  title = 'Partner+ | Leading the Way in Partner Management',
+  description = 'End-to-end PRM design, implementation, and management to power your partner ecosystem. Partner+ helps businesses build, manage and grow partner programs.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="End-to-end PRM design, implementation, and management to power your partner ecosystem." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://partnerplus.com.au/" />
+    <link rel="canonical" href="https://partnerplus.com.au/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Partner+',
+      url: 'https://partnerplus.com.au/',
+      telephone: '1300 685 974',
+      email: 'info@partnerplus.com.au',
+      areaServed: 'Australia',
+    })} />
+  </head>
+  <body>
+    <slot />
+    <ScrollEffects />
+  </body>
+</html>

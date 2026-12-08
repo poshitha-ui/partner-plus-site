@@ -1,0 +1,73 @@
+---
+import { resources } from '../data/site.js';
+import 'swiper/css';
+---
+
+<section class="resources-section" id="resources" aria-labelledby="resources-title">
+  <header class="resources-intro">
+    <p class="resources-kicker"><span aria-hidden="true">✳</span> Latest Resources</p>
+    <h2 id="resources-title">Empowering You with Expert Insights and Tools</h2>
+    <p class="resources-lead">Ideas and practical guidance for building, managing, and growing partner programs.</p>
+  </header>
+
+  <div class="resources-toolbar">
+    <a class="resources-all-link" href="/resources/">Explore all resources <span aria-hidden="true">↗</span></a>
+    <div class="resources-controls" aria-label="Resource navigation">
+      <!-- <span class="resources-position" aria-live="polite">01 <i>/</i> 04</span> -->
+      <button class="resources-prev" type="button" aria-label="Previous resources">←</button>
+      <button class="resources-next" type="button" aria-label="Next resources">→</button>
+    </div>
+  </div>
+
+  <div class="swiper resources-swiper" aria-label="Latest Partner+ resources">
+    <div class="swiper-wrapper">
+      {resources.map((item, i) => (
+        <article class="swiper-slide resource-card" data-reveal>
+          <a href={item.href} class="resource-image" aria-label={`Read ${item.title}`}>
+            <img src={item.image} alt="" loading="lazy" />
+            <span class="resource-category">{item.category}</span>
+            <span class="resource-image-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="resource-copy">
+            <span class="resource-index">RESOURCE / 0{i + 1}</span>
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.description}</p>
+            <a href={item.href} class="resource-read">Read article <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { A11y, Keyboard, Navigation } from 'swiper/modules';
+  import Swiper from 'swiper';
+
+  document.querySelectorAll('.resources-section').forEach((section) => {
+    const root = section.querySelector('.resources-swiper');
+    if (!root || root.classList.contains('swiper-initialized')) return;
+
+    const prev = section.querySelector('.resources-prev');
+    const next = section.querySelector('.resources-next');
+    const position = section.querySelector('.resources-position');
+    const slider = new Swiper(root, {
+      modules: [A11y, Keyboard, Navigation],
+      slidesPerView: 1.08,
+      spaceBetween: 18,
+      loop: true,
+      keyboard: { enabled: true, onlyInViewport: true },
+      navigation: { prevEl: prev, nextEl: next },
+      a11y: { enabled: true },
+      breakpoints: {
+        640: { slidesPerView: 2, spaceBetween: 22 },
+        1024: { slidesPerView: 3, spaceBetween: 28 },
+      },
+      on: {
+        realIndexChange(swiper) {
+          if (position) position.innerHTML = `${String(swiper.realIndex + 1).padStart(2, '0')} <i>/</i> 04`;
+        },
+      },
+    });
+  });
+</script>

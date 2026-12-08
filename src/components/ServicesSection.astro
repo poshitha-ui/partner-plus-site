@@ -1,0 +1,69 @@
+---
+import { services } from '../data/site.js';
+---
+
+<section class="services-section section-pad" id="services">
+  <div class="services-scroll-layout">
+    <div class="service-intro">
+      <span class="eyebrow mb-2 inline-block">Our Services</span>
+      <h2>Partnerships<br /><span>made stronger.</span></h2>
+      <p>Partner+ provides a range of services designed to strengthen business partnerships and drive growth. These include tailored Partner Relationship Management (PRM) solutions, performance tracking, and incentive management to enhance collaboration and efficiency.</p>
+    </div>
+    <div class="service-track">
+      <div class="service-scroll-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="service-accordion" aria-label="Partner+ services">
+        <span class="service-progress-rail" aria-hidden="true"><span class="service-progress-fill"></span></span>
+        {services.map((service, index) => <details class="service-accordion-item" open={index === 0}>
+          <summary><span>{service.title}</span></summary>
+          <div class="service-accordion-content">
+            <p>{service.copy}</p>
+            <a href={service.link} class="service-panel-link" aria-label={`Find out more about ${service.title}`}><span aria-hidden="true">↗</span></a>
+          </div>
+        </details>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const serviceAccordion = document.querySelector('.service-accordion');
+  const serviceTrack = document.querySelector('.service-track');
+  const serviceItems = serviceAccordion?.querySelectorAll('details');
+  const progressRail = serviceAccordion?.querySelector('.service-progress-rail');
+
+  if (serviceAccordion && serviceTrack && serviceItems?.length && progressRail) {
+    const activateService = (index) => {
+      serviceItems.forEach((item, itemIndex) => {
+        item.open = itemIndex === index;
+        item.classList.toggle('is-current', itemIndex === index);
+      item.classList.toggle('is-passed', itemIndex <= index);
+      });
+    };
+
+    // Keep click/tap accordion behavior, while the page scroll also advances it.
+    serviceItems.forEach((item, index) => item.addEventListener('toggle', () => {
+      if (item.open) activateService(index);
+    }));
+
+    let frame = 0;
+    const updateFromScroll = () => {
+      frame = 0;
+      if (window.matchMedia('(max-width: 900px)').matches) return;
+      const rect = serviceTrack.getBoundingClientRect();
+      const start = window.innerHeight * 0.15;
+      const end = window.innerHeight * 0.85;
+      const distance = Math.max(serviceTrack.offsetHeight - (end - start), 1);
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / distance));
+      const index = Math.min(serviceItems.length - 1, Math.floor(progress * serviceItems.length));
+      serviceAccordion.style.setProperty('--service-progress', `${progress * 100}%`);
+      activateService(index);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    updateFromScroll();
+  }
+</script>

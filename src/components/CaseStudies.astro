@@ -1,0 +1,92 @@
+---
+import { cases } from '../data/site.js';
+import 'swiper/css';
+const carouselCases = [...cases, ...cases, ...cases];
+---
+
+<section id="case-studies" class="case-section">
+  <header class="case-section-head">
+    <p class="case-section-label"><span aria-hidden="true">✳</span> Case Studies</p>
+    <h2>What a Great PRM Does for Brands</h2>
+  </header>
+
+  <!-- <div class="case-motion-row">
+    <span class="case-motion-hint">Drag or swipe to explore</span>
+    <button class="case-motion-toggle" type="button" data-case-motion-toggle aria-label="Pause automatic case study scrolling" aria-pressed="false">
+      <span class="case-motion-icon" aria-hidden="true">Ⅱ</span>
+      <span class="case-motion-visible-label" data-case-motion-visible>Pause motion</span>
+      <span class="sr-only" data-case-motion-label>Pause automatic case study scrolling</span>
+    </button>
+  </div> -->
+
+  <div class="swiper case-swiper" aria-label="Partner+ case studies" data-case-count={carouselCases.length}>
+    <div class="swiper-wrapper">
+      {carouselCases.map((item) => (
+        <article class="swiper-slide case-card">
+          <a class={`case-image ${item.tone}`} href={item.href} aria-label={`Read ${item.name} case study`}>
+            <img src={item.image} alt="" loading="lazy" />
+            <span class="case-open" aria-hidden="true"><span>↗</span></span>
+            <span class="case-wordmark">{item.name}</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { A11y, Autoplay, Keyboard } from 'swiper/modules';
+  import Swiper from 'swiper';
+
+  document.querySelectorAll('.case-section').forEach((section) => {
+    const root = section.querySelector('.case-swiper');
+    if (!root || root.classList.contains('swiper-initialized')) return;
+
+    const motionButton = section.querySelector('[data-case-motion-toggle]');
+    const motionLabel = section.querySelector('[data-case-motion-label]');
+    const setPausedState = (paused) => {
+      motionButton?.setAttribute('aria-pressed', String(paused));
+      motionButton?.setAttribute('aria-label', `${paused ? 'Resume' : 'Pause'} automatic case study scrolling`);
+      if (motionLabel) motionLabel.textContent = paused ? 'Resume scrolling' : 'Pause scrolling';
+      const visibleLabel = motionButton?.querySelector('[data-case-motion-visible]');
+      if (visibleLabel) visibleLabel.textContent = paused ? 'Play motion' : 'Pause motion';
+      const icon = motionButton?.querySelector('.case-motion-icon');
+      if (icon) icon.textContent = paused ? '▶' : 'Ⅱ';
+    };
+    const slider = new Swiper(root, {
+      modules: [A11y, Autoplay, Keyboard],
+      slidesPerView: 'auto',
+      spaceBetween: 20,
+      loop: true,
+      loopAdditionalSlides: Number(root.dataset.caseCount),
+      speed: 6500,
+      autoplay: {
+        delay: 0,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      keyboard: { enabled: true, onlyInViewport: true },
+      a11y: { enabled: true },
+      breakpoints: {
+        640: { spaceBetween: 26 },
+        1024: { spaceBetween: 30 },
+      },
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      slider.autoplay.stop();
+      setPausedState(true);
+    }
+
+    motionButton?.addEventListener('click', () => {
+      const isPaused = motionButton.getAttribute('aria-pressed') === 'true';
+      if (isPaused) {
+        slider.autoplay.start();
+        setPausedState(false);
+      } else {
+        slider.autoplay.stop();
+        setPausedState(true);
+      }
+    });
+  });
+</script>

@@ -1,0 +1,29 @@
+<section class="ecosystem-section section-pad" id="solutions">
+  <div class="ecosystem-art" aria-label="Partner+ program journey: Align, Enable, Reward, and Grow">
+    <svg class="eco-path" viewBox="0 0 500 500" role="presentation" aria-hidden="true">
+      <circle class="eco-path-base" cx="250" cy="250" r="188" />
+      <circle class="eco-path-progress" cx="250" cy="250" r="188" />
+    </svg>
+    <div class="eco-core"><span>P+</span><i>PARTNER JOURNEY</i></div>
+    <div class="eco-orbit" aria-label="Partner+ program stages">
+      <span class="eco-node-position node-a" style="--stage-angle: 0deg; --counter-angle: 0deg"><span class="eco-node-counter"><span class="eco-node-spin"><span class="eco-node is-current">ALIGN</span></span></span></span>
+      <span class="eco-node-position node-b" style="--stage-angle: 90deg; --counter-angle: -90deg"><span class="eco-node-counter"><span class="eco-node-spin"><span class="eco-node">ENABLE</span></span></span></span>
+      <span class="eco-node-position node-c" style="--stage-angle: 180deg; --counter-angle: -180deg"><span class="eco-node-counter"><span class="eco-node-spin"><span class="eco-node">REWARD</span></span></span></span>
+      <span class="eco-node-position node-d" style="--stage-angle: 270deg; --counter-angle: -270deg"><span class="eco-node-counter"><span class="eco-node-spin"><span class="eco-node">GROW</span></span></span></span>
+    </div>
+  </div>
+  <div class="ecosystem-copy" data-reveal><span class="eyebrow">Partner+ / Ecosystem</span><h2>Partner+ Helps You<br /><span>Build, Manage &amp; Grow</span><br />Your Partner Program<br />from End to End</h2><p>Achieve stronger, more productive partnerships with an All-In-One PRM Solution that seamlessly manages, automates and measures the entire partner journey.</p><a class="button button-dark" href="#services">Explore our Partner Management Ecosystem <span>↗</span></a></div>
+</section>
+
+<script>
+  const ecosystemSection = document.querySelector('.ecosystem-section');
+  if (ecosystemSection && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        ecosystemSection.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(ecosystemSection);
+  }
+</script>
