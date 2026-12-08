@@ -1,4 +1,5 @@
-# Partner+ website refresh
+# Partner+ website demo
+This page is an independent portfolio concept redesign and is not the official site
 
 An Astro 7 site using Astro components for the page, interactive mega menu, and case study carousel, Tailwind CSS 4 through the Vite plugin, GSAP with ScrollTrigger for motion, and Swiper for case studies.
 
